@@ -1,0 +1,89 @@
+<html>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор</title>
+    <style>
+        body {
+            text-align: center;
+            padding: 50px;
+            font-family: Arial;
+        }
+        
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+        }
+        
+        #result {
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            min-height: 30px;
+            font-size: 18px;
+        }
+        
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Калькулятор</h1>
+    <input type="text" id="num1" placeholder="Число 1">
+    <input type="text" id="num2" placeholder="Число 2">
+    <br><br>
+    <button onclick="сумма()">Сумма</button>
+    <button onclick="разность()">Разность</button>
+    <button onclick="произведение()">Произведение</button>
+    <button onclick="деление()">Деление</button>
+    
+    <div id="result">Результат</div>
+    <script>
+        function сумма() {
+            посчитать('+');
+        }
+        
+        function разность() {
+            посчитать('-');
+        }
+        
+        function произведение() {
+            посчитать('*');
+        }
+        
+        function деление() {
+            посчитать('/');
+        }
+        
+        // Общая функция расчета
+        function посчитать(операция) {
+            const a = document.getElementById('num1').value;
+            const b = document.getElementById('num2').value;
+            const result = document.getElementById('result');
+            
+            // Проверка на число
+            if (isNaN(a) || isNaN(b) || a === '' || b === '') {
+                result.innerHTML = '<span class="error">Ошибка: введите число</span>';
+                return;
+            }
+            const num1 = parseFloat(a);
+            const num2 = parseFloat(b);
+            let ответ;
+            switch(операция) {
+                case '+': ответ = num1 + num2; break;
+                case '-': ответ = num1 - num2; break;
+                case '*': ответ = num1 * num2; break;
+                case '/': 
+                    if (num2 === 0) {
+                        result.innerHTML = '<span class="error">Ошибка: деление на ноль</span>';
+                        return;
+                    }
+                    ответ = num1 / num2; 
+                    break;
+            }
+            result.textContent = 'Результат: ' + ответ;
+        }
+    </script>
+</body>
+</html>
